@@ -1,0 +1,139 @@
+{% extends "base.html" %}
+
+{% block title %}Reports & Analytics{% endblock %}
+{% block page_title %}Reports &amp; Analytics{% endblock %}
+{% block page_subtitle %}Visual spending analysis, category comparisons, and monthly financial summaries{% endblock %}
+
+{% block topbar_actions %}
+  <div class="inline-filter">
+    <select id="reportMonthSelect" aria-label="Select Month"></select>
+    <select id="reportYearSelect" aria-label="Select Year"></select>
+  </div>
+{% endblock %}
+
+{% block content %}
+  <section class="kpi-grid">
+    <article class="kpi-card income">
+      <span class="kpi-label">Period Income</span>
+      <span id="repIncome" class="kpi-value positive">₹0.00</span>
+      <span id="repPeriodLabel" class="kpi-meta">Selected period</span>
+    </article>
+    <article class="kpi-card expense">
+      <span class="kpi-label">Period Expenses</span>
+      <span id="repExpenses" class="kpi-value negative">₹0.00</span>
+      <span id="repTxCount" class="kpi-meta">0 transactions</span>
+    </article>
+    <article class="kpi-card balance">
+      <span class="kpi-label">Net Savings</span>
+      <span id="repNet" class="kpi-value">₹0.00</span>
+      <span class="kpi-meta">Income minus expenses</span>
+    </article>
+    <article class="kpi-card budget">
+      <span class="kpi-label">Savings Rate</span>
+      <span id="repSavingsRate" class="kpi-value">0%</span>
+      <span class="kpi-meta">Share of income retained</span>
+    </article>
+  </section>
+
+  <section class="grid-2">
+    <div class="card">
+      <div class="card-header">
+        <div>
+          <h2 class="card-title">Monthly Income vs Expenses</h2>
+          <span id="repYearLabel1" class="card-subtitle">12-month comparison</span>
+        </div>
+      </div>
+      <div class="chart-box tall">
+        <canvas id="repIncomeExpenseChart"></canvas>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <div>
+          <h2 class="card-title">Category-wise Expense Pie Chart</h2>
+          <span id="repCatLabel" class="card-subtitle">Expense distribution</span>
+        </div>
+      </div>
+      <div class="chart-box tall">
+        <canvas id="repCategoryPieChart"></canvas>
+      </div>
+    </div>
+  </section>
+
+  <section class="grid-2">
+    <div class="card">
+      <div class="card-header">
+        <div>
+          <h2 class="card-title">Monthly Spending Bar Chart</h2>
+          <span id="repYearLabel2" class="card-subtitle">Month-by-month total expenses</span>
+        </div>
+      </div>
+      <div class="chart-box">
+        <canvas id="repMonthlySpendingChart"></canvas>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <div>
+          <h2 class="card-title">Spending Insights</h2>
+          <span class="card-subtitle">Automated takeaways from saved records</span>
+        </div>
+      </div>
+      <div id="repInsights" class="insight-list">
+        <div class="empty-state">Loading insights...</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="grid-2">
+    <div class="card">
+      <div class="card-header">
+        <div>
+          <h2 class="card-title">Highest Spending Categories</h2>
+          <span class="card-subtitle">Ranked by total expenses in selected period</span>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Category</th>
+              <th>Transactions</th>
+              <th class="text-right">Spent</th>
+              <th class="text-right">Share</th>
+            </tr>
+          </thead>
+          <tbody id="repTopCategoriesBody">
+            <tr><td colspan="4" class="empty-state">Loading category summary...</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <div>
+          <h2 class="card-title">Monthly Financial Summaries</h2>
+          <span id="repSummaryYearLabel" class="card-subtitle">Full-year monthly breakdown</span>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Month</th>
+              <th class="text-right">Income</th>
+              <th class="text-right">Expenses</th>
+              <th class="text-right">Net Savings</th>
+            </tr>
+          </thead>
+          <tbody id="repMonthlySummaryBody">
+            <tr><td colspan="4" class="empty-state">Loading monthly summary...</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+{% endblock %}

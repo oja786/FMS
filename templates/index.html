@@ -1,0 +1,116 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard{% endblock %}
+{% block page_title %}Financial Dashboard{% endblock %}
+{% block page_subtitle %}Real-time summary calculated from your saved SQLite records{% endblock %}
+
+{% block topbar_actions %}
+  <div class="inline-filter">
+    <select id="dashMonthSelect" aria-label="Select Month"></select>
+    <select id="dashYearSelect" aria-label="Select Year"></select>
+  </div>
+  <a href="{{ url_for('add_transaction_page') }}" class="btn btn-primary">+ Add Transaction</a>
+{% endblock %}
+
+{% block content %}
+  <div id="dashAlerts" class="alert-stack"></div>
+
+  <section class="kpi-grid" aria-label="Key Financial Metrics">
+    <article class="kpi-card income">
+      <span class="kpi-label">Total Income</span>
+      <span id="kpiTotalIncome" class="kpi-value positive">₹0.00</span>
+      <span id="kpiMonthIncome" class="kpi-meta">This month: ₹0.00</span>
+    </article>
+
+    <article class="kpi-card expense">
+      <span class="kpi-label">Total Expenses</span>
+      <span id="kpiTotalExpenses" class="kpi-value negative">₹0.00</span>
+      <span id="kpiMonthExpenses" class="kpi-meta">This month: ₹0.00</span>
+    </article>
+
+    <article class="kpi-card balance">
+      <span class="kpi-label">Available Balance</span>
+      <span id="kpiAvailableBalance" class="kpi-value">₹0.00</span>
+      <span id="kpiBalanceMeta" class="kpi-meta">All-time net funds</span>
+    </article>
+
+    <article class="kpi-card budget">
+      <span class="kpi-label">Monthly Budget</span>
+      <span id="kpiMonthlyBudget" class="kpi-value">₹0.00</span>
+      <span id="kpiBudgetMeta" class="kpi-meta">Not set for this month</span>
+    </article>
+
+    <article class="kpi-card">
+      <span class="kpi-label">Remaining Budget</span>
+      <span id="kpiRemainingBudget" class="kpi-value">₹0.00</span>
+      <span id="kpiRemainingMeta" class="kpi-meta">0% of monthly budget used</span>
+    </article>
+  </section>
+
+  <section class="grid-3-2">
+    <div class="card">
+      <div class="card-header">
+        <div>
+          <h2 class="card-title">Monthly Financial Summary</h2>
+          <span id="dashPeriodLabel" class="card-subtitle">Income vs Expenses overview</span>
+        </div>
+        <a href="{{ url_for('reports_page') }}" class="btn btn-secondary btn-sm">Full Reports</a>
+      </div>
+      <div class="chart-box">
+        <canvas id="dashTrendChart"></canvas>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <div>
+          <h2 class="card-title">Expense Breakdown</h2>
+          <span class="card-subtitle">Spending by category this month</span>
+        </div>
+      </div>
+      <div class="chart-box">
+        <canvas id="dashCategoryChart"></canvas>
+      </div>
+    </div>
+  </section>
+
+  <section class="grid-3-2">
+    <div class="card">
+      <div class="card-header">
+        <div>
+          <h2 class="card-title">Recent Transactions</h2>
+          <span class="card-subtitle">Latest recorded income and expenses</span>
+        </div>
+        <a href="{{ url_for('transactions_page') }}" class="btn btn-secondary btn-sm">View All</a>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Date</th>
+              <th>Description</th>
+              <th>Category</th>
+              <th>Type</th>
+              <th class="text-right">Amount</th>
+            </tr>
+          </thead>
+          <tbody id="dashRecentBody">
+            <tr><td colspan="5" class="empty-state">Loading transactions...</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <div>
+          <h2 class="card-title">Spending Insights</h2>
+          <span class="card-subtitle">Observations from saved transactions</span>
+        </div>
+      </div>
+      <div id="dashInsights" class="insight-list">
+        <div class="empty-state">Analyzing spending patterns...</div>
+      </div>
+    </div>
+  </section>
+{% endblock %}

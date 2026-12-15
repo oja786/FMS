@@ -1,0 +1,90 @@
+{% extends "base.html" %}
+
+{% block title %}Budget Management{% endblock %}
+{% block page_title %}Monthly Budget Management{% endblock %}
+{% block page_subtitle %}Set overall and category-wise budgets with real-time spending alerts{% endblock %}
+
+{% block topbar_actions %}
+  <div class="inline-filter">
+    <select id="budgetMonthSelect" aria-label="Select Month"></select>
+    <select id="budgetYearSelect" aria-label="Select Year"></select>
+  </div>
+{% endblock %}
+
+{% block content %}
+  <div id="budgetAlerts" class="alert-stack"></div>
+
+  <section class="grid-2">
+    <div class="card">
+      <div class="card-header">
+        <div>
+          <h2 class="card-title">Overall Monthly Budget</h2>
+          <span id="overallBudgetSubtitle" class="card-subtitle">Track total monthly spending against your target</span>
+        </div>
+      </div>
+
+      <div id="overallBudgetStatus" style="margin-bottom: 16px;">
+        <div class="empty-state">Loading overall budget...</div>
+      </div>
+
+      <form id="overallBudgetForm" class="form-grid" style="align-items: end;">
+        <div class="form-group">
+          <label for="overallBudgetAmount">Monthly Limit (₹)</label>
+          <input id="overallBudgetAmount" type="number" step="0.01" min="0.01" placeholder="e.g. 35000" required />
+        </div>
+        <div class="form-group">
+          <button type="submit" class="btn btn-primary">Save Overall Budget</button>
+        </div>
+      </form>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <div>
+          <h2 class="card-title">Set Category Budget</h2>
+          <span class="card-subtitle">Allocate spending limits for specific expense categories</span>
+        </div>
+      </div>
+
+      <div id="catBudgetAlert" class="alert-stack"></div>
+
+      <form id="categoryBudgetForm" class="form-grid">
+        <div class="form-group">
+          <label for="catBudgetCategory">Expense Category</label>
+          <select id="catBudgetCategory" required>
+            <option value="">Loading categories...</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="catBudgetAmount">Monthly Limit (₹)</label>
+          <input id="catBudgetAmount" type="number" step="0.01" min="0.01" placeholder="e.g. 8000" required />
+        </div>
+        <div class="form-group full" style="display:flex; justify-content:flex-end;">
+          <button type="submit" class="btn btn-primary">Save Category Budget</button>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <section class="card" style="margin-bottom: 20px;">
+    <div class="card-header">
+      <div>
+        <h2 class="card-title">Category-wise Budget Progress</h2>
+        <span id="catBudgetSummaryMeta" class="card-subtitle">Actual spending vs category limits</span>
+      </div>
+    </div>
+    <div id="categoryBudgetsGrid" class="budget-grid">
+      <div class="empty-state">Loading category budgets...</div>
+    </div>
+  </section>
+
+  <section id="unbudgetedSection" class="card" style="display: none;">
+    <div class="card-header">
+      <div>
+        <h2 class="card-title">Unbudgeted Expense Categories</h2>
+        <span class="card-subtitle">Categories with spending this month that do not have a budget yet</span>
+      </div>
+    </div>
+    <div id="unbudgetedList" class="budget-grid"></div>
+  </section>
+{% endblock %}

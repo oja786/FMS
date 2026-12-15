@@ -1,0 +1,74 @@
+{% extends "base.html" %}
+
+{% block title %}Add Transaction{% endblock %}
+{% block page_title %}Add Transaction{% endblock %}
+{% block page_subtitle %}Record a new income or expense entry directly to the database{% endblock %}
+
+{% block topbar_actions %}
+  <a href="{{ url_for('transactions_page') }}" class="btn btn-secondary">View History</a>
+{% endblock %}
+
+{% block content %}
+  <section class="grid-3-2">
+    <div class="card">
+      <div class="card-header">
+        <div>
+          <h2 class="card-title">New Transaction Details</h2>
+          <span class="card-subtitle">All fields are validated before saving</span>
+        </div>
+      </div>
+
+      <div id="addTxAlert" class="alert-stack"></div>
+
+      <form id="addTxForm" class="form-grid" novalidate>
+        <div class="form-group full">
+          <label>Transaction Type</label>
+          <div class="type-toggle">
+            <button type="button" id="addTypeExpense" class="type-btn active-expense">Expense</button>
+            <button type="button" id="addTypeIncome" class="type-btn">Income</button>
+          </div>
+          <input id="addTxType" type="hidden" value="Expense" />
+        </div>
+
+        <div class="form-group">
+          <label for="addTxAmount">Amount (₹)</label>
+          <input id="addTxAmount" type="number" step="0.01" min="0.01" placeholder="e.g. 450.00" required />
+        </div>
+
+        <div class="form-group">
+          <label for="addTxDate">Date</label>
+          <input id="addTxDate" type="date" required />
+        </div>
+
+        <div class="form-group full">
+          <label for="addTxCategory">Category</label>
+          <select id="addTxCategory" required>
+            <option value="">Loading categories...</option>
+          </select>
+        </div>
+
+        <div class="form-group full">
+          <label for="addTxDescription">Description</label>
+          <input id="addTxDescription" type="text" maxlength="200" placeholder="e.g. Weekly grocery shopping" required />
+        </div>
+
+        <div class="form-group full" style="display:flex; flex-direction:row; justify-content:flex-end; gap:10px; margin-top:6px;">
+          <button type="reset" id="resetAddFormBtn" class="btn btn-secondary">Clear</button>
+          <button type="submit" class="btn btn-primary">Save Transaction</button>
+        </div>
+      </form>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <div>
+          <h2 class="card-title">Recently Added</h2>
+          <span class="card-subtitle">Latest 5 saved entries</span>
+        </div>
+      </div>
+      <div id="recentAddedList" class="insight-list">
+        <div class="empty-state">Loading recent entries...</div>
+      </div>
+    </div>
+  </section>
+{% endblock %}

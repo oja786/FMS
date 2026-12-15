@@ -1,0 +1,136 @@
+{% extends "base.html" %}
+
+{% block title %}Transactions{% endblock %}
+{% block page_title %}Transaction History{% endblock %}
+{% block page_subtitle %}Search, filter, edit, or delete your income and expense records{% endblock %}
+
+{% block topbar_actions %}
+  <a href="{{ url_for('add_transaction_page') }}" class="btn btn-primary">+ Add Transaction</a>
+{% endblock %}
+
+{% block content %}
+  <div id="txFeedback" class="alert-stack"></div>
+
+  <section class="card" style="margin-bottom: 20px;">
+    <form id="txFilterForm" class="filter-bar">
+      <div class="form-group">
+        <label for="filterSearch">Search</label>
+        <input id="filterSearch" type="text" placeholder="Search description or category..." />
+      </div>
+      <div class="form-group">
+        <label for="filterType">Type</label>
+        <select id="filterType">
+          <option value="">All Types</option>
+          <option value="Income">Income</option>
+          <option value="Expense">Expense</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label for="filterCategory">Category</label>
+        <select id="filterCategory">
+          <option value="">All Categories</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label for="filterMonth">Month</label>
+        <select id="filterMonth">
+          <option value="">All Months</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label for="filterYear">Year</label>
+        <select id="filterYear">
+          <option value="">All Years</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <button id="resetFiltersBtn" type="button" class="btn btn-secondary">Reset</button>
+      </div>
+    </form>
+  </section>
+
+  <section class="kpi-grid" style="margin-bottom: 20px;">
+    <article class="kpi-card">
+      <span class="kpi-label">Matching Records</span>
+      <span id="txCount" class="kpi-value">0</span>
+    </article>
+    <article class="kpi-card income">
+      <span class="kpi-label">Filtered Income</span>
+      <span id="txFilteredIncome" class="kpi-value positive">₹0.00</span>
+    </article>
+    <article class="kpi-card expense">
+      <span class="kpi-label">Filtered Expenses</span>
+      <span id="txFilteredExpense" class="kpi-value negative">₹0.00</span>
+    </article>
+    <article class="kpi-card balance">
+      <span class="kpi-label">Filtered Net</span>
+      <span id="txFilteredNet" class="kpi-value">₹0.00</span>
+    </article>
+  </section>
+
+  <section class="card">
+    <div class="card-header">
+      <h2 class="card-title">All Transactions</h2>
+      <span class="card-subtitle">Stored permanently in SQLite</span>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Date</th>
+            <th>Description</th>
+            <th>Category</th>
+            <th>Type</th>
+            <th class="text-right">Amount</th>
+            <th class="text-right">Actions</th>
+          </tr>
+        </thead>
+        <tbody id="txTableBody">
+          <tr><td colspan="6" class="empty-state">Loading transactions...</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- Edit Transaction Modal -->
+  <div id="editTxModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="editTxTitle">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2 id="editTxTitle" class="modal-title">Edit Transaction</h2>
+        <button id="closeEditModalBtn" class="icon-close" type="button" aria-label="Close modal">&times;</button>
+      </div>
+      <div id="editModalAlert" class="alert-stack"></div>
+      <form id="editTxForm" class="form-grid">
+        <input id="editTxId" type="hidden" />
+        <div class="form-group full">
+          <label>Transaction Type</label>
+          <div class="type-toggle">
+            <button type="button" id="editTypeExpense" class="type-btn">Expense</button>
+            <button type="button" id="editTypeIncome" class="type-btn">Income</button>
+          </div>
+          <input id="editTxType" type="hidden" value="Expense" />
+        </div>
+        <div class="form-group">
+          <label for="editTxAmount">Amount (₹)</label>
+          <input id="editTxAmount" type="number" step="0.01" min="0.01" required />
+        </div>
+        <div class="form-group">
+          <label for="editTxDate">Date</label>
+          <input id="editTxDate" type="date" required />
+        </div>
+        <div class="form-group full">
+          <label for="editTxCategory">Category</label>
+          <select id="editTxCategory" required></select>
+        </div>
+        <div class="form-group full">
+          <label for="editTxDescription">Description</label>
+          <input id="editTxDescription" type="text" maxlength="200" required />
+        </div>
+        <div class="form-group full" style="display:flex; flex-direction:row; justify-content:flex-end; gap:10px; margin-top:6px;">
+          <button id="cancelEditBtn" type="button" class="btn btn-secondary">Cancel</button>
+          <button type="submit" class="btn btn-primary">Save Changes</button>
+        </div>
+      </form>
+    </div>
+  </div>
+{% endblock %}
